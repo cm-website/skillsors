@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skillsors — Trade Skills, Grow Together</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow-x: hidden;
+            background: #0a0f0a;
+            color: #ffffff;
+        }
+
+        section {
+            min-height: 100vh;
+            scroll-margin-top: 100px;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 14px 28px;
+            background: rgba(0, 20, 10, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 50px;
+            border: 1px solid rgba(0, 128, 64, 0.3);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .navbar-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .navbar-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.3px;
+        }
+
+        .navbar-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .navbar-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            letter-spacing: 0.2px;
+        }
+
+        .navbar-links a:hover,
+        .navbar-links a.active {
+            color: #008040;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: #ffffff;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-7px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            background: rgba(0, 20, 10, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 128, 64, 0.3);
+            padding: 20px;
+            z-index: 999;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .mobile-menu.open {
+            display: flex;
+        }
+
+        .mobile-menu a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 16px;
+            font-weight: 500;
+            padding: 12px 16px;
+            border-radius: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .mobile-menu a:hover {
+            background: rgba(0, 128, 64, 0.2);
+            color: #008040;
+        }
+
+        /* ===== HERO SECTION ===== */
+        #home {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 24px 80px;
+            background: radial-gradient(ellipse at 50% 0%, rgba(0, 128, 64, 0.18) 0%, transparent 65%),
+                        linear-gradient(180deg, #050d08 0%, #0a0f0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        #home::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0, 128, 64, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #home::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 128, 64, 0.4), transparent);
+        }
+
+        .hero-logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 32px;
+            object-fit: cover;
+            margin-bottom: 28px;
+            box-shadow: 0 20px 60px rgba(0, 128, 64, 0.35), 0 0 0 1px rgba(0, 128, 64, 0.2);
+            animation: floatLogo 6s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-app-name {
+            font-size: 64px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .hero-app-name span {
+            color: #008040;
+        }
+
+        .hero-tagline {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+            max-width: 520px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .download-btn {
+            display: inline-block;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 30px rgba(0, 128, 64, 0.3);
+        }
+
+        .download-btn img {
+            height: 50px;
+            display: block;
+        }
+
+        .hero-badge {
+            margin-top: 48px;
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0, 128, 64, 0.1);
+            border: 1px solid rgba(0, 128, 64, 0.25);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 500;
+        }
+
+        .badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #008040;
+            flex-shrink: 0;
+        }
+
+        /* ===== FEATURES / CAROUSEL SECTION ===== */
+        #features {
+            background: linear-gradient(180deg, #060d08 0%, #030806 50%, #060d08 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #features::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(0, 128, 64, 0.07) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .section-eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #008040;
+            margin-bottom: 14px;
+        }
+
+        .section-heading {
+            font-size: 40px;
+            font-weight: 600;
+            color: #ffffff;
+            text-align: center;
+            letter-spacing: -1px;
+            margin-bottom: 60px;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            height: 620px;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel {
+            position: relative;
+            width: 280px;
+            height: 100%;
+            transform-style: preserve-3d;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 280px;
+            height: auto;
+            max-height: 580px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.55s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: auto;
+            max-height: 580px;
+            object-fit: contain;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotateY(0deg);
+            z-index: 10;
+            pointer-events: auto;
+        }
+
+        .carousel-slide.prev {
+            opacity: 0.5;
+            transform: translate(-145%, -50%) scale(0.78) rotateY(28deg);
+            z-index: 5;
+        }
+
+        .carousel-slide.next {
+            opacity: 0.5;
+            transform: translate(45%, -50%) scale(0.78) rotateY(-28deg);
+            z-index: 5;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(0, 128, 64, 0.15);
+            border: 1px solid rgba(0, 128, 64, 0.35);
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(8px);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0, 128, 64, 0.35);
+            border-color: #008040;
+            box-shadow: 0 0 20px rgba(0, 128, 64, 0.3);
+        }
+
+        .carousel-btn-prev {
+            left: 0;
+        }
+
+        .carousel-btn-next {
+            right: 0;
+        }
+
+        .carousel-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 36px;
+            justify-content: center;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            padding: 0;
+        }
+
+        .dot.active {
+            background: #008040;
+            width: 24px;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0, 128, 64, 0.6);
+        }
+
+        /* Feature tags below carousel */
+        .feature-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-width: 700px;
+            margin-top: 48px;
+        }
+
+        .feature-tag {
+            background: rgba(0, 128, 64, 0.1);
+            border: 1px solid rgba(0, 128, 64, 0.2);
+            border-radius: 50px;
+            padding: 7px 16px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .feature-tag:hover {
+            background: rgba(0, 128, 64, 0.2);
+            color: #ffffff;
+            border-color: rgba(0, 128, 64, 0.5);
+        }
+
+        /* ===== MISSION SECTION ===== */
+        #about {
+            background: linear-gradient(180deg, #060d08 0%, #0d1510 50%, #060d08 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #about::before {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 128, 64, 0.08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #about::after {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 128, 64, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .mission-label {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #008040;
+            margin-bottom: 32px;
+        }
+
+        .mission-statement {
+            font-size: 38px;
+            font-weight: 600;
+            line-height: 1.25;
+            max-width: 820px;
+            letter-spacing: -1px;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .mission-statement .highlight {
+            color: #008040;
+        }
+
+        .mission-sub {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 400;
+            max-width: 560px;
+            margin-top: 28px;
+            line-height: 1.7;
+        }
+
+        .mission-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #008040, transparent);
+            margin: 40px auto;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            max-width: 700px;
+            margin-top: 16px;
+        }
+
+        .skill-chip {
+            background: rgba(0, 128, 64, 0.08);
+            border: 1px solid rgba(0, 128, 64, 0.18);
+            border-radius: 50px;
+            padding: 8px 18px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.65);
+            font-weight: 500;
+        }
+
+        /* ===== FOUNDER SECTION ===== */
+        #founder {
+            background: linear-gradient(180deg, #060d08 0%, #080f0a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+        }
+
+        .founder-card {
+            background: rgba(0, 128, 64, 0.05);
+            border: 1px solid rgba(0, 128, 64, 0.15);
+            border-radius: 28px;
+            padding: 60px 48px;
+            max-width: 600px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .founder-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(0, 128, 64, 0.5), transparent);
+        }
+
+        .founder-eyebrow {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #008040;
+            margin-bottom: 28px;
+        }
+
+        .founder-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 24px;
+            display: block;
+            border: 2px solid rgba(0, 128, 64, 0.4);
+            box-shadow: 0 0 0 6px rgba(0, 128, 64, 0.08), 0 12px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .founder-name {
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .founder-title {
+            font-size: 14px;
+            color: #008040;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        .founder-bio {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.75;
+            font-weight: 400;
+        }
+
+        /* ===== DOWNLOAD CTA SECTION ===== */
+        #download {
+            background: radial-gradient(ellipse at 50% 30%, rgba(0, 128, 64, 0.15) 0%, transparent 65%),
+                        linear-gradient(180deg, #060d08 0%, #050d08 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #download::before {
+            content: '';
+            position: absolute;
+            top: 30%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(0, 128, 64, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #008040;
+            margin-bottom: 20px;
+        }
+
+        .cta-headline {
+            font-size: 54px;
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, rgba(255,255,255,0.75) 50%, #008040 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-sub {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.55);
+            font-weight: 400;
+            max-width: 460px;
+            margin-bottom: 44px;
+            line-height: 1.6;
+        }
+
+        .cta-glow {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(0, 128, 64, 0.5), transparent);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: #020805;
+            border-top: 1px solid rgba(0, 128, 64, 0.15);
+            padding: 40px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .footer-logo {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .footer-brand-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-email a {
+            color: #008040;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+
+        .footer-email a:hover {
+            opacity: 0.75;
+        }
+
+        .footer-copy {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.35);
+            margin-top: 6px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-delay-1 { transition-delay: 0.1s; }
+        .animate-delay-2 { transition-delay: 0.2s; }
+        .animate-delay-3 { transition-delay: 0.3s; }
+        .animate-delay-4 { transition-delay: 0.4s; }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero-app-name {
+                font-size: 40px;
+                letter-spacing: -1.5px;
+            }
+
+            .hero-tagline {
+                font-size: 17px;
+            }
+
+            .hero-logo {
+                width: 110px;
+                height: 110px;
+                border-radius: 24px;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .section-heading {
+                font-size: 28px;
+            }
+
+            .carousel-container {
+                height: 480px;
+                max-width: 100%;
+            }
+
+            .carousel-slide {
+                width: 220px;
+            }
+
+            .carousel-slide img {
+                max-height: 440px;
+            }
+
+            .carousel-slide.prev {
+                transform: translate(-130%, -50%) scale(0.75) rotateY(25deg);
+            }
+
+            .carousel-slide.next {
+                transform: translate(30%, -50%) scale(0.75) rotateY(-25deg);
+            }
+
+            .carousel-btn-prev {
+                left: 4px;
+            }
+
+            .carousel-btn-next {
+                right: 4px;
+            }
+
+            .mission-statement {
+                font-size: 26px;
+            }
+
+            .cta-headline {
+                font-size: 36px;
+                letter-spacing: -1px;
+            }
+
+            .founder-card {
+                padding: 40px 24px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 32px 24px;
+            }
+
+            .footer-right {
+                text-align: center;
+            }
+
+            .hero-badge {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-app-name {
+                font-size: 32px;
+            }
+
+            .carousel-slide {
+                width: 180px;
+            }
+
+            .carousel-slide img {
+                max-height: 380px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="#home" class="navbar-brand">
+            <img src="logo.png" alt="Skillsors Logo" class="navbar-logo">
+            <span class="navbar-name">skillsors</span>
+        </a>
+        <ul class="navbar-links">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#download">Download</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#download">Download</a>
+    </div>
+
+    <!-- SECTION 1: HERO -->
+    <section id="home">
+        <img src="logo.png" alt="Skillsors Logo" class="hero-logo animate-on-scroll">
+        <h1 class="hero-app-name animate-on-scroll animate-delay-1">skill<span>sors</span></h1>
+        <p class="hero-tagline animate-on-scroll animate-delay-2">Trade skills. Grow together. No money needed — just knowledge, time, and community.</p>
+        <div class="download-buttons animate-on-scroll animate-delay-3">
+            <a href="https://apps.apple.com/us/app/skillsors/id6789376416" target="_blank" class="download-btn">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+            </a>
+        </div>
+        <div class="hero-badge animate-on-scroll animate-delay-4">
+            <div class="badge-item"><span class="badge-dot"></span>Learn from real people</div>
+            <div class="badge-item"><span class="badge-dot"></span>Teach what you know</div>
+            <div class="badge-item"><span class="badge-dot"></span>In-person or virtual</div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: FEATURES / CAROUSEL -->
+    <section id="features">
+        <p class="section-eyebrow animate-on-scroll">App Preview</p>
+        <h2 class="section-heading animate-on-scroll animate-delay-1">See It in Action</h2>
+
+        <div class="carousel-container animate-on-scroll animate-delay-2">
+            <button class="carousel-btn carousel-btn-prev" id="prevBtn" aria-label="Previous">&#8249;</button>
+
+            <div class="carousel">
+                <div class="carousel-slide" data-index="0">
+                    <img src="appSS/screenshot1.png" alt="Skillsors Screenshot 1">
+                </div>
+                <div class="carousel-slide" data-index="1">
+                    <img src="appSS/screenshot2.png" alt="Skillsors Screenshot 2">
+                </div>
+                <div class="carousel-slide" data-index="2">
+                    <img src="appSS/screenshot3.png" alt="Skillsors Screenshot 3">
+                </div>
+                <div class="carousel-slide" data-index="3">
+                    <img src="appSS/screenshot4.png" alt="Skillsors Screenshot 4">
+                </div>
+                <div class="carousel-slide" data-index="4">
+                    <img src="appSS/screenshot5.png" alt="Skillsors Screenshot 5">
+                </div>
+                <div class="carousel-slide" data-index="5">
+                    <img src="appSS/screenshot6.png" alt="Skillsors Screenshot 6">
+                </div>
+            </div>
+
+            <button class="carousel-btn carousel-btn-next" id="nextBtn" aria-label="Next">&#8250;</button>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots">
+            <button class="dot active" data-index="0" aria-label="Slide 1"></button>
+            <button class="dot" data-index="1" aria-label="Slide 2"></button>
+            <button class="dot" data-index="2" aria-label="Slide 3"></button>
+            <button class="dot" data-index="3" aria-label="Slide 4"></button>
+            <button class="dot" data-index="4" aria-label="Slide 5"></button>
+            <button class="dot" data-index="5" aria-label="Slide 6"></button>
+        </div>
+
+        <div class="feature-tags animate-on-scroll">
+            <span class="feature-tag">Skill Listings</span>
+            <span class="feature-tag">Trade Requests</span>
+            <span class="feature-tag">In-App Chat</span>
+            <span class="feature-tag">Ratings & Reviews</span>
+            <span class="feature-tag">Nearby Discovery</span>
+            <span class="feature-tag">Virtual Sessions</span>
+            <span class="feature-tag">Smart Notifications</span>
+            <span class="feature-tag">Custom Feed</span>
+        </div>
+    </section>
+
+    <!-- SECTION 3: MISSION -->
+    <section id="about">
+        <p class="mission-label animate-on-scroll">Our Mission</p>
+        <h2 class="mission-statement animate-on-scroll animate-delay-1">
+            We believe <span class="highlight">knowledge is currency</span> — and everyone is already wealthy.
+        </h2>
+        <div class="mission-divider animate-on-scroll animate-delay-2"></div>
+        <p class="mission-sub animate-on-scroll animate-delay-3">
+            Skillsors reimagines learning as a two-way exchange. By connecting people through shared expertise rather than money, we help communities grow stronger, one skill swap at a time.
+        </p>
+        <div class="skills-grid animate-on-scroll animate-delay-4">
+            <span class="skill-chip">Technology</span>
+            <span class="skill-chip">Music</span>
+            <span class="skill-chip">Languages</span>
+            <span class="skill-chip">Cooking</span>
+            <span class="skill-chip">Programming</span>
+            <span class="skill-chip">Arts & Crafts</span>
+            <span class="skill-chip">Fitness</span>
+            <span class="skill-chip">Photography</span>
+            <span class="skill-chip">Business</span>
+            <span class="skill-chip">DIY</span>
+            <span class="skill-chip">Education</span>
+            <span class="skill-chip">+ Many More</span>
+        </div>
+    </section>
+
+    <!-- SECTION 4: FOUNDER -->
+    <section id="founder">
+        <div class="founder-card animate-on-scroll">
+            <p class="founder-eyebrow">Meet the Founder</p>
+            <img src="logo.png" alt="Jason Lee" class="founder-avatar">
+            <h3 class="founder-name">Jason Lee</h3>
+            <p class="founder-title">Student Entrepreneur & App Developer</p>
+            <p class="founder-bio">
+                Jason is a high school student entrepreneur with a passion for building technology that brings people together. Driven by the belief that everyone has something worth teaching, he created Skillsors to democratize learning and make skill-sharing accessible to anyone, anywhere. His vision is a world where curiosity and collaboration replace barriers to growth.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION 5: DOWNLOAD CTA -->
+    <section id="download">
+        <p class="cta-label animate-on-scroll">Get the App</p>
+        <h2 class="cta-headline animate-on-scroll animate-delay-1">Ready to Grow Together?</h2>
+        <p class="cta-sub animate-on-scroll animate-delay-2">Join the Skillsors community and start trading skills today. Your next teacher is already out there — and so is your next student.</p>
+        <div class="download-buttons animate-on-scroll animate-delay-3">
+            <a href="https://apps.apple.com/us/app/skillsors/id6789376416" target="_blank" class="download-btn">
+                <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
+            </a>
+        </div>
+        <div class="cta-glow"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#home" class="footer-brand">
+            <img src="logo.png" alt="Skillsors Logo" class="footer-logo">
+            <span class="footer-brand-name">skillsors</span>
+        </a>
+        <div class="footer-right">
+            <p class="footer-email"><a href="mailto:hello@codingmind.com">hello@codingmind.com</a></p>
+            <p class="footer-copy">© 2026 skillsors. Created by Jason Lee.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+                // Close mobile menu
+                mobileMenu.classList.remove('open');
+                hamburger.classList.remove('open');
+            });
+        });
+
+        // ===== HAMBURGER MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+                hamburger.classList.remove('open');
+                mobileMenu.classList.remove('open');
+            }
+        });
+
+        // ===== NAVBAR ACTIVE STATE =====
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.navbar-links a');
+
+        function updateActiveNav() {
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + currentSection) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav();
+
+        // ===== CAROUSEL =====
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        function updateCarousel() {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active', 'prev', 'next');
+
+                if (index === currentSlide) {
+                    slide.classList.add('active');
+                } else if (index === (currentSlide - 1 + totalSlides) % totalSlides) {
+                    slide.classList.add('prev');
+                } else if (index === (currentSlide + 1) % totalSlides) {
+                    slide.classList.add('next');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            clearInterval(autoPlay);
+            nextSlide();
+            autoPlay = setInterval(nextSlide, 4000);
+        });
+
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            clearInterval(autoPlay);
+            prevSlide();
+            autoPlay = setInterval(nextSlide, 4000);
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                currentSlide = parseInt(dot.getAttribute('data-index'));
+                updateCarousel();
+                clearInterval(autoPlay);
+                autoPlay = setInterval(nextSlide, 4000);
+            });
+        });
+
+        // Auto-play
+        let autoPlay = setInterval(nextSlide, 4000);
+
+        // Pause on hover
+        const carouselContainer = document.querySelector('.carousel-container');
+        carouselContainer.addEventListener('mouseenter', () => clearInterval(autoPlay));
+        carouselContainer.addEventListener('mouseleave', () => {
+            autoPlay = setInterval(nextSlide, 4000);
+        });
+
+        // Touch/swipe support
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        carouselContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+        }, { passive: true });
+
+        carouselContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].clientX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 40) {
+                if (diff > 0) {
+                    nextSlide();
+                } else {
+                    prevSlide();
+                }
+                clearInterval(autoPlay);
+                autoPlay = setInterval(nextSlide, 4000);
+            }
+        }, { passive: true });
+
+        // Initialize
+        updateCarousel();
+
+        // ===== INTERSECTION OBSERVER =====
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
